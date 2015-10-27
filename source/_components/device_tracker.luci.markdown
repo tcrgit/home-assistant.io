@@ -1,6 +1,6 @@
 ---
 layout: component
-title: "OpenWRT"
+title: "OpenWRT (luci)"
 description: "Instructions how to integrate OpenWRT routers into Home Assistant."
 date: 2015-03-23 19:59
 sidebar: true
@@ -11,8 +11,15 @@ logo: openwrt.png
 ha_category: Presence Detection
 ---
 
+_This is one of the two ways we support OpenWRT. If you encounter problems, try [ubus](/components/device_tracker.ubus.html)._
 
-Before this scanner can be used you have to install the luci RPC package on OpenWRT: <code>opkg install luci-mod-rpc</code>.
+This is a presence detection scanner for OpenWRT using [luci](http://wiki.openwrt.org/doc/techref/luci).
+
+Before this scanner can be used you have to install the luci RPC package on OpenWRT:
+
+```bash
+opkg install luci-mod-rpc
+```
 
 ```yaml
 # Example configuration.yaml entry
