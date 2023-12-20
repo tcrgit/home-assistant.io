@@ -21,13 +21,15 @@ ha_integration_type: integration
 
 ## Ecowitt Weather Station configuration
 
-The following steps must be performed to set up this integration. For security reason, use the token path that you get from the Home Assistant config flow.
+The following steps must be performed to set up this integration. For security reasons, use the token path that you get from the Home Assistant config flow as you add an entry.
 
 1. Use the Ecowitt App (on your phone) or access the Ecowitt WebUI in a browser at the station IP address.
 2. Pick your station -> Menu Others -> DIY Upload Servers.
 3. Hit next and select 'Customized'
-4. Pick the protocol Ecowitt, and put in the ip/hostname of your Home Assistant server.
-5. Path has to match! If using the Ecowitt App, remove the first forward slash from the API token, as the app will prepend one.
+4. Pick the protocol Ecowitt, and put in the ip/hostname of your Home Assistant server. Put the Home Assistant port in the port field.
+5. The Ecowitt's reporting path has to match! **If using the Ecowitt App, remove the first forward slash from the API token, as the app will prepend one.**
 6. Save configuration.
 
-Ecowitt doesn't support TLS/SSL, you can use the NGINX TLS Proxy Add-on to support HTTPS and HTTP at the same time.
+Note that as the Ecowitt doesn't support TLS/SSL, you can use the NGINX TLS Proxy Add-on to support HTTPS and HTTP at the same time.
+
+For a remote Ecowitt location, please note that step 1 requires that you be on the same network as the Ecowitt, and configure your routers to allow your home assistant ip/port to be accessible from the remote location.
